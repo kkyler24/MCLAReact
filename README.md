@@ -1,40 +1,17 @@
-# MCLA: React
+# MCLA v2.0: Morse Code Learning Academy
 
-<p>
-<img
-src="client\src\pictures\indexpagepics\spidermanscreenshot.png"
-alt="spiderman reading a book"width="750" height="500" ></p> <br>
+MCLA began as a Morse code game Ky Kyler played with her special education students. The idea was to start with dots and dashes, then connect those patterns to letters and sounds alongside regular alphabet instruction. This is an educational concept demo, not a validated reading intervention.
 
-## Description
+**MCLA v2.0** is the React edition of [MCLA v1.5](https://kkyler24.github.io/mcla-classic/). It restores Home, About Us, and Games without an application server. The playable Morse game links to v1.5. Code Collector and Math Invaders are prototypes and are not presented as playable here.
 
-• This is the Refactored version of https://mcla1.herokuapp.com/ A website dedicated to teaching students with learning disabilities how to read using Morse code. This Version is still in refactoring stage and has expanded its game play into math.
+## Build and preview
 
-• When completed this app aims to bridge the gap between general and
-special education instrustional technology. Students with learning disabilities need instructional technology geared at their learning style and environment. This sentiment means that their learning will be unconventional, but that is exactly what MCLA is all about. MCLA focuses on taking the alphabet out of the equation and replacing that with two symbols and sounds, and using that association to build words.
+Use Node.js 24. Run `npm ci`, `npm run build`, then `npm run preview`. For development, use `npm run dev`.
 
-</div>
+Vite outputs static files in `dist/`; its relative asset paths work under a repository URL. React Router uses hash routes, which remain reachable when a visitor refreshes a page on GitHub Pages. Publish the contents of `dist/`, not the project folder or dependencies.
 
-## Technologies used
+The showcase has no login, forms, database, external runtime scripts, or service worker. The built HTML restricts which browser resources can load. The original app and its development history stay in the private repository.
 
-MCLA: React is currently being refactored with React, and with an additional math game.<br>
-Main Technology:<br>
-React, React-strap, Unity, Express, JQuery, mySQL, Heroku,<br>
-• Tic tac toe <br>
-Javascript & Jquery<br>
-• The Code Collector<br>
-Unity Game engine C# & Python AI ML API<br>
-• Math Invaders(still under construction)<br>
-Javascript
+## Original React project credits
 
-## How to play the games
-
-<strong>MCLA has been upgraded to three games, two that focus on ELA and one on Mathematical skills.</strong>
-
-<strong>#1 Morse Code Tic Tac Toe </strong> - Unconventional I know!<br>
-• The point of this game is to play the computer for coded letters of a word and collect all the letters of the word before the computer to guess what the word is. When completed each coded letter will use text to speech feature so the player can associated morse code letter with alphabet sounds. This particular game focuses on blending letter sounds, building up executive function skills, such as organization, strategy and repeatition.
-
-<strong>#2 The Code Collector </strong> Need for Morse Code Speed<br>
-• The point of this game is to introduce kids to morse code symbol by symbol, by having students race around the track collects dots and dashes. As the game progresses they will be challenged to create letters with this dots and dashed they collected and eventually build up to spelling words. The aim is to get in first place while collecting the correct letters that will complete the word.
-
-<strong>#3 Math Invaders </strong> <br>
-• Inspired by Our childhood game Space Invaders, Math Invaders helps students practice basic math skills while being attacked by aliens. Students are given a number that they have to create by eliminating Aliens that calculate to that value. The game will start off with basic addition then progressively go into double and triple digits. Students will also have the choice of using subtraction and multiplcation.
+Ky Kyler: content, design, and software development. Bea House: back-end engineering and authentication. Shaminder Singh: UX and quality assurance.
