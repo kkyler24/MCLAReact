@@ -8,7 +8,7 @@ MCLA began as a Morse code game Ky Kyler played with her special education stude
 
 Use Node.js 24. Run `npm ci`, `npm run build`, then `npm run preview`. For development, use `npm run dev`.
 
-Vite outputs static files in `dist/`; its relative asset paths work under a repository URL. React Router uses hash routes, which remain reachable when a visitor refreshes a page on GitHub Pages. Publish the contents of `dist/`, not the project folder or dependencies.
+Vite outputs static files in `dist/`; its relative asset paths work under a repository URL. React Router uses hash routes, which remain reachable when a visitor refreshes a page on GitHub Pages. On the release repository, set **Settings → Pages → Source** to **GitHub Actions**. The supplied workflow builds from `main`, checks the dependency audit, and publishes only `dist/`. The private preview branch does not deploy on push.
 
 The showcase has no login, forms, database, external runtime scripts, or service worker. The built HTML restricts which browser resources can load. The original app and its development history stay in the private repository.
 
