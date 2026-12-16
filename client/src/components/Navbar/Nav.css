@@ -1,0 +1,53 @@
+.mdl-layout__header {
+  color: white;
+}
+.mdl-layout__header-row .mdl-navigation__link {
+  color: white;
+}
+.mdl-navigation__link {
+  font-size: 18px;
+  font-weight: 550;
+  font-family: "Chakra Petch", sans-serif;
+}
+.mdl-layout__header .mdl-layout__drawer-button {
+  position: absolute;
+  color: white;
+  background-color: inherit;
+}
+.mdl-layout-title {
+  font-family: "Chakra Petch", sans-serif;
+  display: block;
+  position: relative;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.mdl-layout__header-row {
+  padding: 0px 80px 0px 80px;
+}
+
+/* .btn-linkedin,
+.btn-linkedin:hover,
+.btn-linkedinfocus,
+.btn-linkedin:active,
+.btn-linkedin:active:focus {
+  color: #0077b5 !important;
+} */
+
+.mcla-nav { position: absolute; inset: 0 0 auto; z-index: 10; color: white; }
+.mcla-nav .mdl-layout__header-row { display: flex; align-items: center; min-height: 64px; }
+.mcla-nav .mdl-navigation { display: flex; }
+.mcla-nav .mdl-navigation__link:focus-visible,
+.mcla-nav .mcla-menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.mcla-menu-toggle, .mcla-mobile-menu { display: none; }
+@media (max-width: 800px) {
+  .mcla-nav .mdl-layout__header-row { padding-inline: 20px; min-height: 56px; }
+  .mcla-desktop-menu { display: none; }
+  .mcla-menu-toggle { display: block; color: white; background: transparent; border: 0; font-size: 28px; min-width: 44px; min-height: 44px; }
+  .mcla-mobile-menu:not([hidden]) { display: block; position: absolute; right: 0; top: 56px; width: min(250px, 100%); background: #fafafa; color: #242424; }
+  .mcla-mobile-menu .mdl-navigation { display: flex; flex-direction: column; }
+  .mcla-mobile-menu .mdl-navigation__link, .mcla-mobile-menu .mdl-layout-title { padding: 12px 20px; color: #242424; }
+}

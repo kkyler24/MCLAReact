@@ -1,0 +1,40 @@
+html,
+body {
+  height: fit-content;
+  width: 100%;
+  /* overflow-x: hidden; */
+  -webkit-font-smoothing: antialiased;
+}
+/* background */
+#backgroundPic {
+  display: flex;
+  flex-grow: 1;
+  background-image: url("./pictures/indexpagepics/SpidermanReadingTwo.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 900px;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  #backgroundPic {
+    height: 975px;
+  }
+}
+
+@media (max-width: 576px) and (min-width: 290px) {
+  #backgroundPic {
+    background-image: url("./pictures/indexpagepics/SpidermanReadingMedium.jpg");
+    max-width: 576px !important;
+    max-height: 800px !important;
+  }
+}
+
+/* Position the original photo and italic title as shown in the original README. */
+#backgroundPic { height: 100svh; min-height: 480px; background-position: center top; position: relative; }
+#backgroundPic #morse-code { margin: 0; position: absolute; top: 58.5%; left: 50%; transform: translateX(-50%); width: min(94%, 1150px); text-align: center; }
+#backgroundPic #scrabble { margin: 0; width: auto; font-style: italic; font-size: clamp(30px, 3.38vw, 50px); line-height: 1.1; }
+#backgroundPic #cardText { margin: 10px 0 0; width: auto; display: block; font-style: italic; font-size: clamp(17px, 1.7vw, 25px); }
+@media (max-width: 576px) {
+  #backgroundPic { max-height: none !important; }
+}

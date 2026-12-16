@@ -1,0 +1,36 @@
+.game-div {
+  padding: 10px;
+}
+
+.game-card {
+  box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 1.5);
+  border-radius: 12px;
+  filter: grayscale(0%);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.game-card:hover {
+  transform: scale(1.1);
+  filter: grayscale(100%);
+  background-image: transparent;
+}
+
+.game-description {
+  font-size: 25px;
+  color: black;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: white;
+  opacity: 100%;
+}
+
+/* Original game artwork moved out of inline styles for the Pages content policy. */
+.card-morse { background-image: url("../../pictures/gamepagepics/tictactoe2.png"); }
+.card-collector {
+  background-image: url("../../pictures/gamepagepics/code_collector2.JPG");
+  background-size: 550px;
+}
+.card-math {
+  background-image: url("../../pictures/gamepagepics/Math_Poster2.jpg");
+  background-size: 500px;
+}
