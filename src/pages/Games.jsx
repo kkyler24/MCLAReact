@@ -17,7 +17,7 @@ export default function Games() {
       <div className="game-copy">
         <h2>{game.name}</h2>
         <p>{game.text}</p>
-        {game.url ? <a className="button" href={game.url}>Play in MCLA v1.5</a> : <p className="status">{game.status}</p>}
+        {game.url ? <a className="button" href={game.url}>Play Morse Code Tic Tac Toe</a> : <p className="status">{game.status}</p>}
       </div>
     </article>)}</div>
   </section>;

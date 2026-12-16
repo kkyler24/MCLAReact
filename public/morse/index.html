@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <link rel="icon" href="../mcla-logo.png">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="tictactoe.css?v=1.5.4">
+  <title>MCLA v2.0 | Morse Code Tic Tac Toe</title>
+  <script src="Alphabetconvert.js?v=1.5.4" defer></script>
+  <script src="tictactoe.js?v=1.5.4" defer></script>
+</head>
+<body id="section1">
+  <header class="morse-header">
+    <a href="../#/games">← Back to Games</a>
+    <a href="../#/">MCLA v2.0</a>
+  </header>
+  <main id="bG" data-player-color="blue">
+    <h1>Tic Tac Toe</h1>
+    <span class="release-version">MCLA v2.0</span>
+    <div class="player-palette">
+      <label for="player-color">Your color</label>
+      <select id="player-color">
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="green">Green</option>
+      </select>
+      <span class="computer-color">Computer: red</span>
+    </div>
+    <div class="race-progress" aria-label="Letter race">
+      <section class="letter-panel player-panel" aria-labelledby="player-heading">
+        <h2 id="player-heading">Your letters <span id="player-score" class="race-score"></span></h2>
+        <div id="collectionbox" class="letter-tiles" aria-label="Your collected letters"></div>
+        <div id="displayBox" class="letter-tiles" aria-label="Codes you can match"></div>
+      </section>
+      <section class="letter-panel computer-panel" aria-labelledby="computer-heading">
+        <h2 id="computer-heading">Computer letters <span id="computer-score" class="race-score"></span></h2>
+        <div id="computer-letters" class="letter-tiles" aria-label="Computer’s collected letters"></div>
+        <div id="computer-codes" class="letter-tiles" aria-label="Codes the computer can match"></div>
+      </section>
+    </div>
+    <div class="game-layout">
+      <div class="play-area">
+        <div class="BoardOne" id="BoardOne" role="group" aria-label="Game board">
+          <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 1, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 2, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 3, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 4, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 2, column 1, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 2, column 2, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 2, column 3, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 2, column 4, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 3, column 1, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 3, column 2, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 3, column 3, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 3, column 4, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 1, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 2, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 3, empty"></button>
+          <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 4, empty"></button>
+          <!-- The scoring overlay sits over the grid without catching taps. Its units match the four rows and columns. -->
+          <svg id="scoring-strike" class="scoring-strike" viewBox="0 0 4 4" preserveAspectRatio="none" aria-hidden="true" hidden>
+            <line class="scoring-strike-edge" pathLength="1" vector-effect="non-scaling-stroke"></line>
+            <line class="scoring-strike-center" pathLength="1" vector-effect="non-scaling-stroke"></line>
+          </svg>
+        </div>
+        <div id="letter-confirmation" class="letter-confirmation" hidden>
+          <p id="earned-letter-detail"></p>
+          <button id="next-letter" type="button" class="btn btn-dark" aria-describedby="earned-letter-detail">Next letter</button>
+        </div>
+        <div id="buttonChoice" role="group" aria-label="Choose a shape">
+          <button id="circleButton" type="button" class="btn btn-dark" aria-pressed="true"><span aria-hidden="true">•</span> Circle</button>
+          <button id="dashButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">—</span> Dash</button>
+          <button id="squareButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">□</span> Square</button>
+        </div>
+        <div class="play-feedback">
+          <p class="letter-help">Your line: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
+          <p id="letter-status" class="letter-help" role="status">Your turn. Match a code to collect its letter.</p>
+          <p class="letter-help">Computer line: <output id="computer-code">None yet</output></p>
+        </div>
+        <button id="clear-board" type="button" class="btn btn-light clear-board">Clear board</button>
+        <button id="play-again" type="button" class="btn btn-light clear-board" hidden>Play again</button>
+      </div>
+      <section class="game-key" aria-labelledby="symbol-key">
+        <h2 id="symbol-key">How to play</h2>
+        <ul class="symbol-key">
+          <li><span aria-hidden="true">•</span> Circle = dot</li>
+          <li><span aria-hidden="true">—</span> Dash = dash</li>
+          <li><span aria-hidden="true">□</span> Square = space</li>
+        </ul>
+        <p><strong>First to spell the word wins.</strong> Pick your color. The computer is always red. You each have your own Letter Box.</p>
+        <ol class="play-steps">
+          <li><strong>Build a code.</strong> Place four of your own shapes in a row, column, or diagonal. Read rows left to right, and columns and diagonals from the top down. Use square symbols to pad short codes.</li>
+          <li><strong>Block the computer.</strong> Take an empty spot in the computer’s line to block it. A blocked line stays on the board. You can start another line in empty spots. Mixed colors never count.</li>
+          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. The four matching shapes stay highlighted until you tap Next letter. You always make the first move on a fresh board. If the board fills, you’ll see a notice and the board will clear automatically. Both sides keep their letters. The final board stays up until you play again.</li>
+        </ol>
+      </section>
+    </div>
+    <dialog id="board-full" aria-labelledby="board-full-title" aria-describedby="board-full-detail">
+      <h2 id="board-full-title">No more moves!</h2>
+      <p id="board-full-detail">The board will clear automatically. You both keep the letters you’ve earned.</p>
+      <div class="result-actions">
+        <button id="fresh-board" type="button" class="btn btn-dark" autofocus>Clear now</button>
+      </div>
+    </dialog>
+    <dialog id="round-result" aria-labelledby="result-title" aria-describedby="result-detail">
+      <div class="result-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="result-title"></h2>
+      <p id="result-detail"></p>
+      <p>Play another word?</p>
+      <div class="result-actions">
+        <button id="result-replay" type="button" class="btn btn-dark" autofocus>Play again</button>
+        <button id="result-dismiss" type="button" class="btn btn-light">View board</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

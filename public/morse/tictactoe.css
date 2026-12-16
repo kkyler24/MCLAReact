@@ -1,0 +1,107 @@
+#section1 { background: linear-gradient(155deg, #d6f2e8, #9fcfcb 54%, #589482); }
+#bG { max-width: 54rem; margin: clamp(.55rem, 4vw, 2.5rem) auto; padding: clamp(.6rem, 3vw, 1.7rem); background: #30b1b6; border-radius: 1rem; width: calc(100% - 1rem); text-align: center; }
+#bG h1 { margin-bottom: .5rem; }
+.letter-panel { margin: 0 auto .85rem; max-width: 38rem; }
+.letter-panel h2, .game-key h2 { margin-bottom: .35rem; }
+.letter-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; min-height: 2rem; margin-bottom: .55rem; }
+.letter-tile, .code-tile { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; border-radius: .35rem; padding: .2rem .55rem; background: #fff; color: #142f32; font: 700 clamp(.9rem, 3.6vw, 1.25rem)/1.2 system-ui, sans-serif; }
+#collectionbox { width: 100%; }
+.code-tile { letter-spacing: .13em; }
+.code-collected { text-decoration: line-through; text-decoration-thickness: .18em; background: #d8f4da; border: 1px solid #386143; }
+.letter-help { font-size: clamp(.9rem, 2.8vw, 1rem); margin-bottom: .45rem; }
+#current-code { font: 700 1.1em system-ui, sans-serif; letter-spacing: .1em; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.65rem, 3vw, 1.35rem); align-items: start; }
+.game-key { width: min(100%, 41rem); margin-inline: auto; text-align: start; background: #ebfbf8; border-radius: .7rem; padding: clamp(.65rem, 2.5vw, 1.15rem); font-size: clamp(.9rem, 2.8vw, 1rem); }
+.game-key p { margin: .45rem 0; }
+.play-steps { margin: .45rem 0 0; padding-inline-start: 1.25rem; }
+.play-steps li + li { margin-top: .35rem; }
+.symbol-key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: 0 0 .5rem; }
+.symbol-key li { white-space: nowrap; }
+.symbol-key span { display: inline-block; min-width: 1rem; text-align: center; font-weight: bold; }
+.play-area { min-width: 0; }
+.play-feedback { width: min(100%, 25rem); margin: .6rem auto 0; padding: .55rem .65rem; border-radius: .55rem; background: #ebfbf8; color: #142f32; }
+.play-feedback p:last-child { margin-bottom: 0; }
+#code-count { white-space: nowrap; }
+.BoardOne { width: min(100%, 25rem); aspect-ratio: 1; margin-inline: auto; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
+.cellBOne { display: grid; place-items: center; padding: 0; min-width: 0; min-height: 0; border: 1px solid #28444a; background: #ecfdf8; cursor: pointer; }
+.cellBOne:focus-visible { outline: 3px solid #121f5f; outline-offset: -4px; z-index: 1; }
+.cellBOne:hover { background: #d6ebed; }
+.cellBOne:is(.circle,.dash,.square,.circleP,.dashP,.squareP)::before { content: ""; width: 64%; aspect-ratio: 1; background: #ab2334; }
+.cellBOne:is(.circleP,.dashP,.squareP)::before { background: var(--player-color); }
+.cellBOne:is(.circle,.circleP)::before { border-radius: 50%; }
+.cellBOne:is(.dash,.dashP)::before { aspect-ratio: 4; border-radius: .15rem; }
+.cellBOne:is(.square,.squareP)::before { border-radius: .15rem; }
+#buttonChoice { margin: .65rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+#buttonChoice .btn, .clear-board { min-height: 44px; font-size: clamp(.85rem, 2.8vw, 1rem); }
+#buttonChoice [aria-pressed="true"] { background: #092841; box-shadow: inset 0 0 0 2px #e0fbff; }
+.clear-board { margin-top: .5rem; }
+
+.race-progress { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0 auto .8rem; max-width: 46rem; align-items: stretch; }
+.race-progress .letter-panel { width: 100%; margin: 0; padding: .45rem .25rem .15rem; border-radius: .65rem; min-width: 0; }
+.player-panel { background: var(--player-tint); border-top: .24rem solid var(--player-color); }
+.computer-panel { background: #ffe5e9; border-top: .24rem solid #ab2334; }
+.race-progress h2 { font-size: clamp(1.22rem, 4.7vw, 1.9rem); }
+.race-score { display: inline-block; font: 700 .8rem system-ui, sans-serif; white-space: nowrap; }
+.race-progress .letter-tiles { gap: .22rem; min-height: 1.5rem; margin-bottom: .35rem; }
+.race-progress :is(.letter-tile,.code-tile) { min-width: 1.35rem; min-height: 1.5rem; padding: .15rem .25rem; font-size: clamp(.78rem, 2.5vw, 1.08rem); }
+#computer-code { font: 700 1.1em system-ui, sans-serif; letter-spacing: .1em; }
+#play-again[hidden] { display: none; }
+.cellBOne:disabled { opacity: 1; cursor: default; }
+
+#round-result, #board-full { width: min(26rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: auto; padding: 1.25rem; border: 2px solid #28444a; border-radius: .85rem; background: #f3fffc; color: #142f32; text-align: center; }
+#round-result::backdrop, #board-full::backdrop { background: rgb(11 35 41 / .65); }
+#round-result h2, #round-result p, .result-actions { position: relative; }
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.result-actions .btn { min-height: 44px; }
+.result-confetti { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  #round-result[open][data-outcome="win"] .result-confetti { display: block; }
+  .result-confetti i { position: absolute; top: -1rem; left: var(--x); width: .42rem; height: .7rem; border-radius: 2px; background: var(--color); animation: result-fall 1.12s var(--delay, 0s) ease-out both; }
+  .result-confetti i:nth-child(1) { --x: 6%; --color: #176fc0; }
+  .result-confetti i:nth-child(2) { --x: 13%; --color: #d98a00; --delay: .1s; }
+  .result-confetti i:nth-child(3) { --x: 23%; --color: #0d9386; --delay: .22s; }
+  .result-confetti i:nth-child(4) { --x: 33%; --color: #a44191; --delay: .07s; }
+  .result-confetti i:nth-child(5) { --x: 59%; --color: #d98a00; --delay: .17s; }
+  .result-confetti i:nth-child(6) { --x: 70%; --color: #176fc0; --delay: .29s; }
+  .result-confetti i:nth-child(7) { --x: 83%; --color: #0d9386; --delay: .08s; }
+  .result-confetti i:nth-child(8) { --x: 92%; --color: #a44191; --delay: .19s; }
+  @keyframes result-fall {
+    0% { transform: translateY(0) rotate(0); opacity: .95; }
+    75% { opacity: .9; }
+    100% { transform: translateY(14rem) rotate(315deg); opacity: 0; }
+  }
+}
+
+#bG { --player-color: #176fc0; --player-tint: #ddecff; }
+#bG[data-player-color="purple"] { --player-color: #633694; --player-tint: #eee3fa; }
+#bG[data-player-color="green"] { --player-color: #14624e; --player-tint: #d8f6ea; }
+.player-palette { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .65rem; margin: 0 auto .65rem; font-size: .92rem; }
+.player-palette label { margin: 0; font-weight: 700; }
+.player-palette select { min-height: 44px; padding: .28rem .55rem; border: 1px solid #28444a; border-left: .35rem solid var(--player-color); border-radius: .35rem; color: #142f32; background-color: #fff; }
+.computer-color { font-weight: 700; }
+
+/* Keep the four scoring marks visible until the player advances. */
+.cellBOne.scoring-cell { outline: 3px solid #c77700; outline-offset: -5px; }
+.letter-confirmation { margin: .6rem 0; padding: .65rem; border: 2px solid #c77700; border-radius: .65rem; background: #fff5d5; color: #142f32; text-align: center; }
+.letter-confirmation[hidden] { display: none; }
+.letter-confirmation p { margin: 0 0 .4rem; font-weight: bold; }
+
+/* Position the SVG above the marks. It shares the 4×4 board's dimensions. */
+.BoardOne { position: relative; }
+.scoring-strike { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.scoring-strike[hidden] { display: none; }
+.scoring-strike line { stroke-linecap: round; }
+.scoring-strike-edge { stroke: #173337; stroke-width: 9px; }
+.scoring-strike-center { stroke: #ffcd5f; stroke-width: 5px; }
+
+/* Strike only the newly collected code tile; previously collected tiles keep their static strike. */
+.code-just-collected { position: relative; text-decoration: none; }
+.code-just-collected::after { content: ""; position: absolute; inset-inline: .3rem; top: 50%; border-top: .18em solid currentColor; pointer-events: none; }
+
+/* Tune timing here. Reduced-motion users see both completed lines immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .scoring-strike line { stroke-dasharray: 1; animation: scoring-draw .55s ease-out both; }
+  .code-just-collected::after { transform-origin: left; animation: code-strike .55s ease-out both; }
+}
+@keyframes scoring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes code-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
