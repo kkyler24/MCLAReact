@@ -1,12 +1,10 @@
 import React from "react";
 import morseImage from "../../pictures/gamepagepics/tictactoe2.png";
-import collectorImage from "../../pictures/gamepagepics/code_collector2.JPG";
 import mathImage from "../../pictures/gamepagepics/Math_Poster2.jpg";
 import "./GameCards.css";
 
 const games = [
   { title: "Morse Code Tic-Tac-Toe", image: morseImage, description: "Learn the alphabet with Morse code.", href: "./morse/index.html" },
-  { title: "Code Collector", image: collectorImage, description: "Collect Morse code and race to the finish!" },
   { title: "Math Invaders", image: mathImage, description: "Practice addition in space.", href: "https://kkyler24.github.io/MathInvader/" },
 ];
 
