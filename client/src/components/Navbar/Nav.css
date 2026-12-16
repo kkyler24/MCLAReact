@@ -51,3 +51,11 @@
   .mcla-mobile-menu .mdl-navigation { display: flex; flex-direction: column; }
   .mcla-mobile-menu .mdl-navigation__link, .mcla-mobile-menu .mdl-layout-title { padding: 12px 20px; color: #242424; }
 }
+
+.mcla-nav .mcla-logo {
+  display: block;
+  width: 118px;
+  height: auto;
+  filter: invert(1) drop-shadow(0 1px 2px #000);
+}
+.mcla-nav .mcla-desktop-menu .mdl-navigation__link { text-shadow: 0 1px 4px #000; }

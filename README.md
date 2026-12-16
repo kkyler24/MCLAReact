@@ -2,8 +2,8 @@
 
 <p>
 <img
-src="client/src/pictures/indexpagepics/spidermanscreenshot.png"
-alt="Spider-Man reading a book on the original MCLA homepage" width="750" ></p> <br>
+src="client/src/pictures/indexpagepics/sunny-castle.webp"
+alt="Three children reading a Morse code book together in a sunny castle ruin" width="750" ></p> <br>
 
 ## Description
 
@@ -19,7 +19,7 @@ special education instrustional technology. Students with learning disabilities 
 
 ## Run the React edition
 
-[Visit MCLA v2.0](https://kkyler24.github.io/MCLAReact/). The React site runs on GitHub Pages with the original artwork, typography, and page components. Sign-up is hidden because the site runs without a server or database.
+[Visit MCLA v2.0](https://kkyler24.github.io/MCLAReact/). The React site runs on GitHub Pages with updated homepage artwork, the original MCLA logo, and the original typography. Sign-up is hidden because the site runs without a server or database.
 
 To run it locally, use Node.js 24 and run `npm ci`, then `npm run dev`. Run `npm run build` to create the static site in `dist/`.
 

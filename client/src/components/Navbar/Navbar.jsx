@@ -19,7 +19,9 @@ export default function Navbar() {
   // Keep the original transparent header and mobile menu without external JS or sign-up.
   return <header className="mdl-layout__header--transparent mcla-nav">
     <div className="mdl-layout__header-row">
-      <span className="mdl-layout-title">MCLALOGO</span>
+      <span className="mdl-layout-title">
+        <img className="mcla-logo" src={`${import.meta.env.BASE_URL}mcla-logo.png`} alt="MCLA" width="118" height="48" />
+      </span>
       <div className="mdl-layout-spacer" />
       <div className="mcla-desktop-menu"><SiteLinks /></div>
       <button type="button" className="mcla-menu-toggle" aria-expanded={open} aria-controls="mcla-mobile-menu"
