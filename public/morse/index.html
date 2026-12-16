@@ -8,11 +8,14 @@
   <link rel="icon" href="../mcla-logo.png">
   <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="tictactoe.css?v=1.5.4">
+  <link rel="stylesheet" href="ocean.css">
+  <script src="ocean.js" defer></script>
   <title>MCLA v2.0 | Morse Code Tic Tac Toe</title>
   <script src="Alphabetconvert.js?v=1.5.4" defer></script>
   <script src="tictactoe.js?v=1.5.4" defer></script>
 </head>
-<body id="section1">
+<body id="section1" class="ocean-page">
+  <div class="ocean-backdrop" aria-hidden="true"></div>
   <header class="morse-header">
     <a href="../#/games">← Back to Games</a>
     <a href="../#/">MCLA v2.0</a>
@@ -81,6 +84,7 @@
           <p class="letter-help">Computer line: <output id="computer-code">None yet</output></p>
         </div>
         <button id="clear-board" type="button" class="btn btn-light clear-board">Clear board</button>
+        <button id="wave-toggle" type="button" class="btn btn-light" hidden>Pause waves</button>
         <button id="play-again" type="button" class="btn btn-light clear-board" hidden>Play again</button>
       </div>
       <section class="game-key" aria-labelledby="symbol-key">
@@ -116,5 +120,6 @@
       </div>
     </dialog>
   </main>
+  <footer class="ocean-footer"><a href="https://www.linkedin.com/in/ky-k-a723b932/">Ky Kyler on LinkedIn</a></footer>
 </body>
 </html>

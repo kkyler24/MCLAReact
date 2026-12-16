@@ -1,0 +1,71 @@
+/* Two lightweight, repeating pieces of reflected light. The artwork is
+   local; only CSS transforms and opacity move, with no video or timer. */
+body#section1.ocean-page {
+  isolation: isolate;
+  color: #092e3a;
+  background: #7fc7b5;
+}
+.ocean-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 22% 51%, rgb(220 255 232 / .46) 0%, transparent 65%),
+    linear-gradient(174deg, #2b9ba8 0%, #68c6bc 35%, #b4d8c1 72%, #eddfb7 100%);
+}
+.ocean-backdrop::before, .ocean-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -4rem;
+  background: url("./water-light.svg") repeat;
+  animation: sea-drift 11s ease-in-out infinite;
+}
+.ocean-backdrop::before { background-size: 32rem 24rem; opacity: .36; }
+.ocean-backdrop::after {
+  background-size: 21rem 14rem;
+  background-position: 27% 19%;
+  opacity: .17;
+  animation: sea-drift-small 9s ease-in-out infinite;
+}
+@keyframes sea-drift {
+  0%, 100% { transform: translate(-13px, -8px) scale(1) skewX(-4deg); opacity: .31; }
+  50% { transform: translate(13px, 10px) scale(1.025) skewX(-4deg); opacity: .42; }
+}
+@keyframes sea-drift-small {
+  0%, 100% { transform: translate(11px, -9px); opacity: .15; }
+  50% { transform: translate(-12px, 8px); opacity: .23; }
+}
+.ocean-page[data-waves="off"] .ocean-backdrop::before,
+.ocean-page[data-waves="off"] .ocean-backdrop::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ocean-page:not([data-waves="on"]) .ocean-backdrop::before,
+  .ocean-page:not([data-waves="on"]) .ocean-backdrop::after { animation-play-state: paused; }
+}
+
+.ocean-page #bG {
+  background: rgb(235 255 250 / .22);
+  border: 1px solid rgb(237 255 251 / .62);
+  box-shadow: 0 .5rem 2rem rgb(9 57 69 / .12);
+}
+.ocean-page .BoardOne {
+  border: 2px solid #113f50;
+  border-radius: .25rem;
+  background: transparent;
+}
+.ocean-page .cellBOne {
+  border-color: #113f50;
+  background: transparent;
+}
+.ocean-page .cellBOne:not(:disabled):hover { background: rgb(242 255 253 / .36); }
+.ocean-page .cellBOne:is(.circle,.dash,.square,.circleP,.dashP,.squareP)::before {
+  box-shadow: 0 0 0 2px #f2fffc, 0 0 0 3px #113f50;
+}
+#buttonChoice .btn-dark { color: #fff; background-color: #19363a; }
+#buttonChoice .btn-dark[aria-pressed="true"] { background-color: #092841; }
+#wave-toggle { min-height: 44px; color: #124357; text-decoration: underline; }
+#wave-toggle:focus-visible { outline: 3px solid #121f5f; outline-offset: 2px; }
+
+.ocean-footer { padding: 1rem; text-align: center; }
+.ocean-footer a { color: #124357; font-weight: 700; }
