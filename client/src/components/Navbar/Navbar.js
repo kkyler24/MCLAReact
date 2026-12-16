@@ -14,17 +14,17 @@ class Navbar extends Component {
             {/* <!-- Add spacer, to align navigation to the right --> */}
             <div class="mdl-layout-spacer"></div>
             <nav class="mdl-navigation mdl-layout--large-screen-only">
-              <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/">
+              <a class="mdl-navigation__link" href="/">
                 Home
               </a>
               {/* <button className="btn-linkedin btn-linkedinfocus"> </button> */}
-              <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/about">
+              <a class="mdl-navigation__link" href="/about">
                 About Us
               </a>
-              <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/games">
+              <a class="mdl-navigation__link" href="/games">
                 Games
               </a>
-              <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/signup">
+              <a class="mdl-navigation__link" href="/signup">
                 Sign Up
               </a>
             </nav>
@@ -33,16 +33,16 @@ class Navbar extends Component {
         <div class="mdl-layout__drawer mdl-layout--small-screen-only">
           <span class="mdl-layout-title">Menu</span>
           <nav class="mdl-navigation">
-            <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/"> 
+            <a class="mdl-navigation__link" href="/"> 
               Home
             </a>
-            <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/about">
+            <a class="mdl-navigation__link" href="/about">
               About Us
             </a>
-            <a class="mdl-navigation__link" href="https://mclareact.herokuapp.com/games">
+            <a class="mdl-navigation__link" href="/games">
               Games
             </a>
-            <a class="mdl-navigation__link " href="https://mclareact.herokuapp.com/signup">
+            <a class="mdl-navigation__link " href="/signup">
               Log in
             </a>
           </nav>

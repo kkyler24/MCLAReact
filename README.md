@@ -2,12 +2,12 @@
 
 <p>
 <img
-src="client\src\pictures\indexpagepics\spidermanscreenshot.png"
+src="client/src/pictures/indexpagepics/spidermanscreenshot.png"
 alt="spiderman reading a book"width="750" height="500" ></p> <br>
 
 ## Description
 
-• This is the Refactored version of https://mcla1.herokuapp.com/ A website dedicated to teaching students with learning disabilities how to read using Morse code. This Version is still in refactoring stage and has expanded its game play into math.
+• This is the React refactor of [MCLA v1.5](https://kkyler24.github.io/mcla-classic/), a website dedicated to teaching students with learning disabilities how to read using Morse code. This Version is still in refactoring stage and has expanded its game play into math.
 
 • When completed this app aims to bridge the gap between general and
 special education instrustional technology. Students with learning disabilities need instructional technology geared at their learning style and environment. This sentiment means that their learning will be unconventional, but that is exactly what MCLA is all about. MCLA focuses on taking the alphabet out of the equation and replacing that with two symbols and sounds, and using that association to build words.
@@ -18,13 +18,17 @@ special education instrustional technology. Students with learning disabilities 
 
 MCLA: React is currently being refactored with React, and with an additional math game.<br>
 Main Technology:<br>
-React, React-strap, Unity, Express, JQuery, mySQL, Heroku,<br>
+React, React-strap, Unity, Express, JQuery, mySQL,<br>
 • Tic tac toe <br>
 Javascript & Jquery<br>
 • The Code Collector<br>
 Unity Game engine C# & Python AI ML API<br>
 • Math Invaders(still under construction)<br>
 Javascript
+
+## Run the React edition
+
+The [MCLA v2.0 preview](https://github.com/kkyler24/MCLAReact/tree/mcla-v2-pages-preview) is the maintained static build. Its README has local build and preview instructions. This branch preserves the original React project and game prototypes.
 
 ## How to play the games
 

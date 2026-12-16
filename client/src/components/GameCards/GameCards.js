@@ -42,7 +42,7 @@ function GameCards() {
 
               <CardBody>
                 <a
-                  href="https://mcla1.herokuapp.com/ttt.html"
+                  href="https://kkyler24.github.io/mcla-classic/ttt.html"
                   className="btn btn-secondary play-button"
                 >
                   PLAY
@@ -57,13 +57,7 @@ function GameCards() {
                 <p className="game-description">
                   Collect the morse code bits and race to the finish!
                 </p>
-                <a
-                  href="https://mcla1.herokuapp.com/race.html"
-                  className="btn btn-secondary play-button"
-                  // <Redirect to="/Games" />;
-                >
-                  PLAY
-                </a>
+                <p className="game-description">Game prototype</p>
               </CardBody>
             </div>
           </Col>

@@ -3,7 +3,7 @@ const path = require("path");
 const PORT = process.env.PORT || 3001;
 const app = express();
 
-// Serve up static assets (usually on heroku)
+// Serve up static assets for a local production build
 if (process.env.NODE_ENV === "production") {
   app.use(express.static("client/build"));
 }
