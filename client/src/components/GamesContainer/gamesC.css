@@ -1,59 +1,10 @@
 #gamePageBackground {
-  background-image: url("../../pictures/gamepagepics/bluesky.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: url("../../pictures/gamepagepics/bluesky.jpg") center / cover no-repeat;
   width: 100%;
-  /* height: 900px; */
-  z-index: -1;
-}
-/* 
-.img {
-  background-image: url("../../pictures/gamepagepics/bluesky.jpg");
-}
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  .img {
-    background-image: url("../../pictures/gamepagepics/bluesky.jpg");
-  }
-} */
-
-#gameContainerOne {
-  padding: 10px;
-  height: fit-content;
-  position: relative;
-  display: inline-block;
-  flex-direction: column;
-  min-width: 0;
-  background-color: transparent;
-  border: transparent;
 }
 
-.GamesTitleC {
-  font-weight: 700;
-  padding-top: 30px;
-  font-size: 3.5em;
-  line-height: 1.15;
-  margin-bottom: 30px;
-  color: #ffffff;
-}
-
-#GCard {
-  position: relative;
-  display: block;
-  flex-direction: column;
-  min-width: 0;
-  padding-top: 60px;
-}
-
-@media (max-width: 756px) {
-  #gamePageBackground {
-    height: 1250.75px;
-    overflow-y: hidden;
-  }
-}
-
-@media (min-width: 756px) {
-  #gamePageBackground {
-    height: 900.75px;
-    overflow-y: hidden;
-  }
-}
+/* Let the background grow with the list instead of clipping the last card. */
+#GCard { padding: clamp(24px, 5vw, 60px) clamp(12px, 4vw, 32px) 0; }
+#gamePageBackground #rowfooter { margin: 0; padding: 28px 12px; }
+#gamePageBackground #Spacer { display: none; }
+#gamePageBackground #sm-12SocialFooter { position: static; height: auto; }

@@ -1,62 +1,27 @@
 import React from "react";
-import Row from "../Row/Row";
-import Col from "../Col/Col";
-// import CardBack from "../../pictures/MathApics/geometrictechnology.jpg";
+import morseImage from "../../pictures/gamepagepics/tictactoe2.png";
+import collectorImage from "../../pictures/gamepagepics/code_collector2.JPG";
+import mathImage from "../../pictures/gamepagepics/Math_Poster2.jpg";
 import "./GameCards.css";
 
-// reactstrap components
-// core components
+const games = [
+  { title: "Morse Code Tic-Tac-Toe", image: morseImage, description: "Learn the alphabet with Morse code.", href: "./morse/index.html" },
+  { title: "Code Collector", image: collectorImage, description: "Collect Morse code and race to the finish!" },
+  { title: "Math Invaders", image: mathImage, description: "Practice addition in space.", href: "https://kkyler24.github.io/MathInvader/" },
+];
 
-function GameCards() {
+export default function GameCards() {
   return (
-    <>
-      <div className="game-div">
-        <Row>
-          <Col size="md-4">
-            <div className="text-center game-card card-morse">
-              <h4 className="game-description">Tic Tac Toe</h4>
-
-              <p className="game-description">Morse Code Alphabet learning</p>
-
-              <div className="card-body">
-                <a
-                  href="./morse/index.html"
-                  className="btn btn-secondary play-button"
-                >
-                  PLAY
-                </a>
-              </div>
-            </div>
-          </Col>
-          <Col size="md-4">
-            <div className="text-center game-card card-collector">
-              <div className="card-body">
-                <h4 className="game-description">Code Collector</h4>
-                <p className="game-description">
-                  Collect the morse code bits and race to the finish!
-                </p>
-              </div>
-            </div>
-          </Col>
-          <Col size="md-4">
-            <div className="text-center game-card card-math">
-              <div className="card-body">
-                <p className="game-description">Addition Space Shooter</p>
-                <h4 className="game-description">Math Invaders</h4>
-                <a
-                  href="https://kkyler24.github.io/MathInvader/"
-                  className="btn btn-secondary play-button"
-                >
-                  PLAY
-                </a>
-              </div>
-            </div>
-          </Col>
-        </Row>
-      </div>
-    </>
+    <ol className="game-list" role="list" aria-label="Learning games">
+      {games.map(({ title, image, description, href }, index) => (
+        <li className="game-card" key={title}>
+          <p className="game-number">Game {index + 1}</p>
+          <h2 className="game-name">{title}</h2>
+          <img className="game-art" src={image} alt="" />
+          <p className="game-description">{description}</p>
+          {href && <a className="btn btn-secondary play-button" href={href} aria-label={`Play ${title}`}>Play</a>}
+        </li>
+      ))}
+    </ol>
   );
 }
-
-export default GameCards;
-

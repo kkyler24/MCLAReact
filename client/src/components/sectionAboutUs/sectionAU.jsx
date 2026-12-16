@@ -19,7 +19,7 @@ function SectionAU(params) {
         <div className="section-story-overview">
           <div className="rowAUTwo flex-container">
             <div className="col-md-6">
-              <div className="image-container image-left story-scrabble">
+              <div className="image-container image-left story-scrabble"></div>
                 <p className="blockquote blockquote-info blockparagraph">
                   "Impossible is not a fact. It’s an opinion. Impossible is not
                   a declaration. It’s a dare. Impossible is potential.
@@ -29,7 +29,6 @@ function SectionAU(params) {
                     <strong>- Muhammad Ali</strong>
                   </small>
                 </p>
-              </div>
               <div className="image-container story-book"></div>
             </div>
             <div className="col-md-5">

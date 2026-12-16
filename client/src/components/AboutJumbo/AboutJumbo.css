@@ -123,3 +123,10 @@
   text-rendering: auto;
 }
 .titleJB { font-family: "Montserrat", sans-serif; font-weight: 300; }
+
+@media (max-width: 576px) {
+  .page-header.page-header-small { min-height: max(60svh, 280px); position: relative; }
+  .page-header.page-header-small .page-header-image { height: 100%; }
+  .content-centerAU { top: 54%; }
+  .titleJB { font-size: clamp(1.8rem, 7.5vw, 2.6rem); padding-top: 0; }
+}

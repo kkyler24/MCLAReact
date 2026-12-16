@@ -63,3 +63,9 @@
 .btn-linkedin:active:focus {
   color: #0077b5 !important;
 } */
+
+/* Keep the footer in the page flow and let links wrap instead of sliding off-screen. */
+#footer, #footerHeader { position: static; height: auto; }
+#footer { background: #242424; padding: 8px 0; }
+#navigation { height: auto; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+#navigation .footerClassLink { float: none; margin: 0 !important; display: inline-grid; place-items: center; min-height: 44px; }

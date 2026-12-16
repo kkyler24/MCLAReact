@@ -1,36 +1,33 @@
-.game-div {
-  padding: 10px;
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  list-style: none;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 0;
 }
 
+/* Titles and controls sit off the artwork so busy backgrounds never compete with words. */
 .game-card {
-  box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 1.5);
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  color: #171717;
+  text-align: center;
   border-radius: 12px;
-  filter: grayscale(0%);
-  padding-top: 40px;
-  padding-bottom: 40px;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 30%);
+  font-family: "Chakra Petch", sans-serif;
 }
+.game-number { margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+.game-name { margin: 0 0 16px; font-size: clamp(1.375rem, 2.8vw, 1.625rem); line-height: 1.2; overflow-wrap: anywhere; }
+.game-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.game-description { margin: 12px 0 0; font-size: 1.125rem; line-height: 1.45; }
+.game-card .play-button { display: inline-grid; place-items: center; min-width: 88px; min-height: 48px; margin: 12px auto 0; font-size: 1.125rem; font-weight: 700; }
+.game-card .play-button:focus-visible { outline: 3px solid #171717; outline-offset: 3px; }
 
-.game-card:hover {
-  transform: scale(1.1);
-  filter: grayscale(100%);
-  background-image: transparent;
-}
-
-.game-description {
-  font-size: 25px;
-  color: black;
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: white;
-  opacity: 100%;
-}
-
-/* Original game artwork moved out of inline styles for the Pages content policy. */
-.card-morse { background-image: url("../../pictures/gamepagepics/tictactoe2.png"); }
-.card-collector {
-  background-image: url("../../pictures/gamepagepics/code_collector2.JPG");
-  background-size: 550px;
-}
-.card-math {
-  background-image: url("../../pictures/gamepagepics/Math_Poster2.jpg");
-  background-size: 500px;
+/* Give each game its own row and about a tenth of a phone width of breathing room. */
+@media (max-width: 800px) {
+  .game-list { grid-template-columns: minmax(0, 1fr); max-width: 500px; gap: clamp(32px, 10vw, 48px); }
 }
