@@ -2,7 +2,6 @@ html,
 body {
   height: fit-content;
   width: 100%;
-  /* overflow-x: hidden; */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -12,6 +11,7 @@ body {
   align-items: center;
   justify-content: center;
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
@@ -20,10 +20,18 @@ body {
   background: #171710;
 }
 
-/* Fit the whole illustration so the arch, ledge, and all three kids stay in view. */
+/* Fill the surrounding space without zooming or cropping the main illustration. */
+#backgroundPic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 46%, #3b3e24, #171710 78%);
+}
+
 .mcla-hero-art {
   width: min(100%, 1440px);
-  width: min(100%, 1440px, max(580px, calc((100svh - 188px) * 1672 / 941)));
+  width: min(100%, 1440px, max(480px, calc((100svh - 188px) * 1672 / 941)));
   aspect-ratio: 1672 / 941;
   flex: none;
   background: url("./pictures/indexpagepics/sunny-castle.webp") center / contain no-repeat;
@@ -39,12 +47,42 @@ body {
 #backgroundPic #cardText { margin: 10px 0 0; width: auto; display: block; font-style: italic; font-size: clamp(17px, 1.7vw, 25px); }
 
 @media (orientation: portrait) {
-  #backgroundPic {
-    justify-content: flex-start;
-    padding-top: 72px;
-  }
+  #backgroundPic { padding-block: 64px 12px; }
+  .mcla-hero-art { width: min(100%, 1100px); }
 }
 
 @media (max-width: 800px) and (orientation: portrait) {
   #backgroundPic #scrabble { font-size: clamp(26px, 7vw, 42px); }
 }
+
+/* A rotated phone is wide but short: keep the artwork and heading beside each other. */
+@media (orientation: landscape) and (max-height: 540px) {
+  #backgroundPic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(12px, 3vw, 44px);
+    justify-content: stretch;
+    align-content: center;
+    padding: 68px clamp(12px, 4vw, 48px) 16px;
+  }
+  .mcla-hero-art {
+    width: min(100%, max(280px, calc((100svh - 84px) * 1672 / 941)));
+    justify-self: center;
+  }
+  #backgroundPic #morse-code { width: 100%; margin: 0; }
+  #backgroundPic #scrabble { font-size: clamp(21px, 3.2vw, 39px); }
+  #backgroundPic #cardText { font-size: clamp(14px, 1.8vw, 19px); }
+}
+
+/* On short pages, the section and footer should reach the window edge. */
+main > div:has(> #gamePageBackground),
+main > div:has(> #footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+#gamePageBackground { display: flex; flex-direction: column; flex: 1 0 auto; }
+#gamePageBackground #GCard { flex: 1 0 auto; align-content: center; }
+main > div > #footer { margin-top: auto; }
