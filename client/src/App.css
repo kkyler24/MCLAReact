@@ -56,6 +56,16 @@ body {
   #backgroundPic #scrabble { font-size: clamp(26px, 6.8vw, 44px); }
 }
 
+@media (orientation: portrait) {
+  /* Follow the stone ledge as the portrait image scales and reserve room for wrapping. */
+  #backgroundPic #morse-code {
+    position: absolute;
+    inset-inline: 0;
+    top: min(max(68%, calc(43% + 44.4vw)), calc(100% - 8rem));
+    margin-inline: auto;
+  }
+}
+
 /* Extra-wide screens get a soft edge extension instead of a crop through the arch. */
 @media (min-aspect-ratio: 2/1) {
   #backgroundPic::before {
