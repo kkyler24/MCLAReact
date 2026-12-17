@@ -1,0 +1,88 @@
+.woodland-games { background:#e7eddd; font-family:'Chakra Petch',Verdana,sans-serif; color:#20281f }
+.woodland-games, .woodland-games * { box-sizing:border-box }
+.woodland-games { overflow:hidden; display:flex; flex-direction:column; min-height:100svh }
+.woodland-games .woodland-banner { height:clamp(205px,28vw,300px); isolation:isolate; position:relative; overflow:hidden }
+.woodland-games .forest { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover }
+.woodland-games .woodland-banner::before, .woodland-games .woodland-banner::after { position:absolute; content:""; inset:0; z-index:-1 }
+.woodland-games .woodland-banner::before { backdrop-filter:blur(12px); mask-image:linear-gradient(90deg,#000 34%,transparent 61%) }
+.woodland-games .woodland-banner::after { background:linear-gradient(90deg,#192f20f0 0%,#233b27cc 32%,#25452a57 49%,transparent 65%),linear-gradient(#152a1abe,transparent 45%) }
+.woodland-nav { font-family:"Chakra Petch",Verdana,sans-serif; position:absolute; inset:0 0 auto; z-index:10; display:flex; align-items:center; justify-content:space-between; padding-inline:clamp(15px,5vw,62px); height:68px; color:white; gap:10px }
+.woodland-nav img { width:96px; filter:invert(1) drop-shadow(0 1px 2px #1b2618) }
+.woodland-nav .links { display:flex; gap:21px; font-size:15px; font-weight:600; text-shadow:0 1px 3px #172516 }
+.woodland-games h1 { font-weight:700; letter-spacing:normal; position:absolute; left:clamp(20px,8vw,100px); top:57%; transform:translateY(-50%); font-size:clamp(33px,4.6vw,53px); margin:0; color:#fff; text-shadow:0 2px 7px #101c13; line-height:1.04 }
+.woodland-games .list { list-style:none; width:100%; max-width:1050px; margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding:24px clamp(16px,4vw,32px); flex:1 }
+.woodland-games .woodland-card { position:relative; z-index:3; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; background:#fff9eb; border:1px solid #ccd4bf; border-radius:14px; padding:16px; box-shadow:0 3px 10px #28361c11 }
+.woodland-games .num { font-size:13px; font-weight:700; margin:0 0 4px; color:#3d5439 }
+.woodland-games h2 { font-weight:700; letter-spacing:normal; font-size:clamp(20px,2.4vw,24px); line-height:1.15; margin:0 0 10px }
+.woodland-games .thumb { display:block; width:100%; aspect-ratio:24/11; object-fit:cover; border-radius:7px }
+.woodland-games .desc { font-size:16px; line-height:1.25; margin:10px 0 11px }
+.woodland-games .play { margin-top:auto; min-width:110px; min-height:44px; padding:8px 15px; display:grid; place-items:center; color:#fff; font-size:17px; font-weight:700; background:#2d4832; border-radius:7px }
+.woodland-games footer { padding:10px 24px 13px; text-align:center; font-size:13px; font-weight:600; color:#334c36; background:#d7e1cc }
+@media(max-width:650px) {
+.woodland-games .list { grid-template-columns:1fr; max-width:440px; gap:18px }
+.woodland-games .woodland-banner::before { mask-image:linear-gradient(90deg,#000 42%,transparent 79%) }
+.woodland-games .woodland-banner::after { background:linear-gradient(90deg,#192f20eb 0%,#233b27bc 42%,transparent 91%),linear-gradient(#152a1abe,transparent 45%) }
+.woodland-nav .links { gap:12px; font-size:14px }
+.woodland-nav img { width:82px }
+}
+.woodland-games { position:relative; isolation:isolate; --hero-h:clamp(205px,28vw,300px) }
+.woodland-games .woodland-banner { height:var(--hero-h) }
+.woodland-games .ivy { position:absolute; display:block; pointer-events:none; z-index:2; filter:drop-shadow(1px 2px 2px #22331e4c); object-fit:contain }
+.woodland-games .ivy-seam { width:clamp(35px,6vw,75px); top:calc(var(--hero-h) - 78px); left:-3px; opacity:.89 }
+.woodland-games .ivy-top { width:clamp(91px,16vw,184px); right:-12px; top:66px; opacity:.73 }
+.woodland-games .ivy-bottom { width:clamp(105px,18vw,200px); right:0; bottom:-17px; transform:scaleX(-1); opacity:.85 }
+@media(min-width:651px) and (max-width:1030px) {
+.woodland-games .ivy-seam { width:34px; left:-5px }
+.woodland-games .ivy-bottom { width:105px; bottom:-9px }
+}
+@media(max-width:650px) {
+.woodland-games .ivy-top { right:-10px; width:79px; top:56px; opacity:.50 }
+.woodland-games .ivy-seam { width:29px; left:-8px; top:calc(var(--hero-h) - 35px); opacity:.70 }
+.woodland-games .ivy-bottom { width:95px; bottom:-9px; opacity:.76 }
+}
+/* The still woodland border stays outside the game cards. */
+.woodland-games .branch { position:absolute; display:block; pointer-events:none; z-index:2; filter:drop-shadow(1px 2px 1.3px #23341e24); opacity:.78 }
+.woodland-games .branch-seam-right { width:clamp(28px,6.1vw,73px); top:calc(var(--hero-h) - 40px); right:-4px }
+.woodland-games .branch-left-low { width:clamp(25px,6.5vw,76px); top:67%; left:-6px }
+.woodland-games .branch-right-low { width:clamp(24px,5.8vw,65px); top:75%; right:-6px }
+.woodland-games .branch-foot-left { width:clamp(86px,16vw,188px); bottom:-12px; left:-7px }
+.woodland-games .branch-foot-tips { width:clamp(31px,6vw,67px); bottom:-14px; left:18% }
+@media(min-width:651px) and (max-width:1090px) {
+.woodland-games .branch-seam-right, .woodland-games .branch-left-low, .woodland-games .branch-right-low { width:33px }
+}
+@media(max-width:650px) {
+.woodland-games .branch { opacity:.69 }
+.woodland-games .branch-seam-right, .woodland-games .branch-left-low, .woodland-games .branch-right-low { width:29px }
+.woodland-games .branch-seam-right { right:-8px; top:calc(var(--hero-h) - 23px) }
+.woodland-games .branch-left-low { left:-8px; top:60% }
+.woodland-games .branch-right-low { right:-10px; top:76% }
+.woodland-games .branch-foot-left { width:105px; left:-18px; bottom:-8px }
+.woodland-games .branch-foot-tips { width:33px; left:21%; bottom:-10px }
+}
+.woodland-nav .links a { color:#fff; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; position:relative }
+.woodland-nav .links [aria-current="page"] { font-weight:700 }
+.woodland-nav .links [aria-current="page"]::after { content:""; position:absolute; bottom:10px; inset-inline:0; border-bottom:2px solid #e3c37e }
+.woodland-games .play { color:#fff; text-decoration:none }
+.woodland-games .play:hover { background:#203b26 }
+.woodland-games footer a { color:inherit; text-decoration:none; display:inline-block }
+.woodland-games a:focus-visible { outline:3px solid #183e28; outline-offset:4px; border-radius:3px }
+.woodland-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media(max-width:355px) {
+.woodland-nav { padding-inline:12px }
+.woodland-nav .links { gap:9px }
+}
+.woodland-nav .links { line-height: 1.2; }
+.woodland-nav .links a { background-color: #192f20a1; border-radius: 6px; padding-inline: 6px; }
+.woodland-nav .links [aria-current="page"]::after { inset-inline: 6px; }
+@media (max-width: 355px) { .woodland-nav .links { gap: 4px; } .woodland-nav .links a { padding-inline: 4px; } }
+
+/* Use the same heading face and weight as the woodland preview. */
+@font-face {
+  font-family: "Woodland Chakra Petch";
+  src: url("./woodland-fonts/chakra-petch-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.woodland-games h1, .woodland-games h2, .woodland-games .num, .woodland-games .play,
+.woodland-nav .links [aria-current="page"] { font-family: "Woodland Chakra Petch", "Chakra Petch", sans-serif; }
+.woodland-nav .links a { background-color: #192f2073; }

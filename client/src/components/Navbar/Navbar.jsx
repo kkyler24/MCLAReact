@@ -16,6 +16,15 @@ export default function Navbar() {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
 
+  if (pathname.toLowerCase().replace(/\/$/, "") === "/games") {
+    return <nav className="woodland-nav" aria-label="Main navigation">
+      <img src={`${import.meta.env.BASE_URL}mcla-logo.png`} alt="MCLA" width="96" />
+      <div className="links">
+        {links.map(([href, title]) => <NavLink key={href} to={href} end>{title}</NavLink>)}
+      </div>
+    </nav>;
+  }
+
   // Keep the original transparent header and mobile menu without external JS or sign-up.
   return <header className="mdl-layout__header--transparent mcla-nav">
     <div className="mdl-layout__header-row">
