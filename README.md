@@ -19,7 +19,7 @@ special education instrustional technology. Students with learning disabilities 
 
 ## Run the React edition
 
-[Visit MCLA v2.0](https://kkyler24.github.io/MCLAReact/). The React site runs on GitHub Pages with updated homepage artwork, the original MCLA logo, and the original typography. Sign-up is hidden because the site runs without a server or database.
+[Visit MCLA v2.0](https://kkyler24.github.io/MCLAReact/). The React site runs on GitHub Pages with updated homepage artwork, the woodland reading owl logo, and the original typography. Sign-up is hidden because the site runs without a server or database.
 
 To run it locally, use Node.js 24 and run `npm ci`, then `npm run dev`. Run `npm run build` to create the static site in `dist/`.
 

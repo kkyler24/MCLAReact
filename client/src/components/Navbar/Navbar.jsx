@@ -4,6 +4,13 @@ import "./Nav.css";
 
 const links = [ ["/", "Home"], ["/games", "Games"], ["/about", "About Us"] ];
 
+function Brand() {
+  return <span className="mcla-wordmark">
+    <img src={`${import.meta.env.BASE_URL}mcla-owl-cream.svg`} alt="" width="42" height="39" />
+    <span>MCLA</span>
+  </span>;
+}
+
 function SiteLinks({ id, children }) {
   return <nav className="mdl-navigation" aria-label="Main navigation" id={id}>
     {children}
@@ -18,7 +25,7 @@ export default function Navbar() {
 
   if (pathname.toLowerCase().replace(/\/$/, "") === "/games") {
     return <nav className="woodland-nav" aria-label="Main navigation">
-      <img src={`${import.meta.env.BASE_URL}mcla-logo.png`} alt="MCLA" width="96" />
+      <Brand />
       <div className="links">
         {links.map(([href, title]) => <NavLink key={href} to={href} end>{title}</NavLink>)}
       </div>
@@ -29,7 +36,7 @@ export default function Navbar() {
   return <header className="mdl-layout__header--transparent mcla-nav">
     <div className="mdl-layout__header-row">
       <span className="mdl-layout-title">
-        <img className="mcla-logo" src={`${import.meta.env.BASE_URL}mcla-logo.png`} alt="MCLA" width="118" height="48" />
+        <Brand />
       </span>
       <div className="mdl-layout-spacer" />
       <div className="mcla-desktop-menu"><SiteLinks /></div>

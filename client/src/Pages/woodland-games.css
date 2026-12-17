@@ -7,7 +7,6 @@
 .woodland-games .woodland-banner::before { backdrop-filter:blur(12px); mask-image:linear-gradient(90deg,#000 34%,transparent 61%) }
 .woodland-games .woodland-banner::after { background:linear-gradient(90deg,#192f20f0 0%,#233b27cc 32%,#25452a57 49%,transparent 65%),linear-gradient(#152a1abe,transparent 45%) }
 .woodland-nav { font-family:"Chakra Petch",Verdana,sans-serif; position:absolute; inset:0 0 auto; z-index:10; display:flex; align-items:center; justify-content:space-between; padding-inline:clamp(15px,5vw,62px); height:68px; color:white; gap:10px }
-.woodland-nav img { width:96px; filter:invert(1) drop-shadow(0 1px 2px #1b2618) }
 .woodland-nav .links { display:flex; gap:21px; font-size:15px; font-weight:600; text-shadow:0 1px 3px #172516 }
 .woodland-games h1 { font-weight:700; letter-spacing:normal; position:absolute; left:clamp(20px,8vw,100px); top:57%; transform:translateY(-50%); font-size:clamp(33px,4.6vw,53px); margin:0; color:#fff; text-shadow:0 2px 7px #101c13; line-height:1.04 }
 .woodland-games .list { list-style:none; width:100%; max-width:1050px; margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding:24px clamp(16px,4vw,32px); flex:1 }
@@ -23,7 +22,6 @@
 .woodland-games .woodland-banner::before { mask-image:linear-gradient(90deg,#000 42%,transparent 79%) }
 .woodland-games .woodland-banner::after { background:linear-gradient(90deg,#192f20eb 0%,#233b27bc 42%,transparent 91%),linear-gradient(#152a1abe,transparent 45%) }
 .woodland-nav .links { gap:12px; font-size:14px }
-.woodland-nav img { width:82px }
 }
 .woodland-games { position:relative; isolation:isolate; --hero-h:clamp(205px,28vw,300px) }
 .woodland-games .woodland-banner { height:var(--hero-h) }
