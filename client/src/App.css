@@ -9,69 +9,75 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   position: relative;
   isolation: isolate;
+  overflow: clip;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
   box-sizing: border-box;
-  padding: 64px 0 24px;
-  background: #171710;
+  padding: 72px 0 clamp(18px, 4vh, 54px);
+  background: #536243;
 }
 
-/* Fill the surrounding space without zooming or cropping the main illustration. */
-#backgroundPic::before {
+/* The illustration fills the page, with shading only behind the navigation and title. */
+.mcla-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("./pictures/indexpagepics/sunny-castle.webp") center top / cover no-repeat;
+}
+#backgroundPic::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse at 50% 46%, #3b3e24, #171710 78%);
-}
-
-.mcla-hero-art {
-  width: min(100%, 1440px);
-  width: min(100%, 1440px, max(480px, calc((100svh - 188px) * 1672 / 941)));
-  aspect-ratio: 1672 / 941;
-  flex: none;
-  background: url("./pictures/indexpagepics/sunny-castle.webp") center / contain no-repeat;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 68%), transparent 22%, transparent 68%, rgb(0 0 0 / 79%));
 }
 
 #backgroundPic #morse-code {
   position: static;
   width: min(94%, 1150px);
   text-align: center;
-  margin: 16px 0 0;
+  margin: 0;
+  text-shadow: 0 2px 5px #14180d, 0 4px 14px #14180d;
 }
-#backgroundPic #scrabble { margin: 0; width: auto; font-style: italic; font-size: clamp(30px, 3.38vw, 50px); line-height: 1.1; }
-#backgroundPic #cardText { margin: 10px 0 0; width: auto; display: block; font-style: italic; font-size: clamp(17px, 1.7vw, 25px); }
+#backgroundPic #scrabble { margin: 0; width: auto; font-style: italic; font-size: clamp(27px, 3.38vw, 50px); line-height: 1.1; }
+#backgroundPic #cardText { margin: 10px 0 0; width: auto; display: block; font-style: italic; font-size: clamp(16px, 1.7vw, 25px); }
 
-@media (orientation: portrait) {
-  #backgroundPic { padding-block: 64px 12px; }
-  .mcla-hero-art { width: min(100%, 1100px); }
+/* Use the taller forest composition when the landscape artwork would crop out the kids. */
+@media (max-aspect-ratio: 1/1) {
+  .mcla-hero-art {
+    background-image: url("./pictures/indexpagepics/sunny-castle-portrait.webp");
+    background-position: center 43%;
+  }
+  #backgroundPic #scrabble { font-size: clamp(26px, 6.8vw, 44px); }
 }
 
-@media (max-width: 800px) and (orientation: portrait) {
-  #backgroundPic #scrabble { font-size: clamp(26px, 7vw, 42px); }
-}
-
-/* A rotated phone is wide but short: keep the artwork and heading beside each other. */
-@media (orientation: landscape) and (max-height: 540px) {
-  #backgroundPic {
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    gap: clamp(12px, 3vw, 44px);
-    justify-content: stretch;
-    align-content: center;
-    padding: 68px clamp(12px, 4vw, 48px) 16px;
+/* Extra-wide screens get a soft edge extension instead of a crop through the arch. */
+@media (min-aspect-ratio: 2/1) {
+  #backgroundPic::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background: url("./pictures/indexpagepics/sunny-castle.webp") center 30% / cover no-repeat;
+    filter: blur(24px);
+    transform: scale(1.12);
   }
   .mcla-hero-art {
-    width: min(100%, max(280px, calc((100svh - 84px) * 1672 / 941)));
-    justify-self: center;
+    width: min(100%, calc(100svh * 1672 / 941));
+    margin-inline: auto;
+    background-size: contain;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   }
-  #backgroundPic #morse-code { width: 100%; margin: 0; }
-  #backgroundPic #scrabble { font-size: clamp(21px, 3.2vw, 39px); }
-  #backgroundPic #cardText { font-size: clamp(14px, 1.8vw, 19px); }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  #backgroundPic { padding-bottom: 14px; }
+  #backgroundPic #scrabble { font-size: clamp(21px, 3vw, 36px); }
+  #backgroundPic #cardText { font-size: clamp(14px, 1.6vw, 19px); margin-top: 4px; }
 }
 
 /* On short pages, the section and footer should reach the window edge. */
