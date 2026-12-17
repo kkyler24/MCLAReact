@@ -5,57 +5,46 @@ body {
   /* overflow-x: hidden; */
   -webkit-font-smoothing: antialiased;
 }
-/* Leave the book and faces clear above the homepage title. */
+
 #backgroundPic {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   position: relative;
   width: 100%;
-  height: 100svh;
-  min-height: 480px;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 64px 0 24px;
   background: #171710;
 }
+
+/* Fit the whole illustration so the arch, ledge, and all three kids stay in view. */
 .mcla-hero-art {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.59), transparent 15%, transparent 73%, rgba(0,0,0,.36) 88%, rgba(0,0,0,.68)),
-    url("./pictures/indexpagepics/sunny-castle.webp") center 35% / cover no-repeat;
+  width: min(100%, 1440px);
+  width: min(100%, 1440px, max(580px, calc((100svh - 188px) * 1672 / 941)));
+  aspect-ratio: 1672 / 941;
+  flex: none;
+  background: url("./pictures/indexpagepics/sunny-castle.webp") center / contain no-repeat;
 }
+
 #backgroundPic #morse-code {
-  position: absolute;
-  bottom: 5.6%;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
   width: min(94%, 1150px);
   text-align: center;
-  margin: 0;
+  margin: 16px 0 0;
 }
 #backgroundPic #scrabble { margin: 0; width: auto; font-style: italic; font-size: clamp(30px, 3.38vw, 50px); line-height: 1.1; }
 #backgroundPic #cardText { margin: 10px 0 0; width: auto; display: block; font-style: italic; font-size: clamp(17px, 1.7vw, 25px); }
 
-/* On portrait screens, show more of the artwork instead of cropping it to screen height. */
-@media (max-width: 720px) and (orientation: portrait) {
+@media (orientation: portrait) {
   #backgroundPic {
-    height: auto;
-    min-height: 100svh;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 0 32px;
+    justify-content: flex-start;
+    padding-top: 72px;
   }
-  .mcla-hero-art {
-    position: relative;
-    width: 100%;
-    height: min(109vw, 540px);
-    background-image:
-      linear-gradient(180deg, #171710 0%, transparent 9%, transparent 84%, #171710 100%),
-      url("./pictures/indexpagepics/sunny-castle.webp");
-    background-position: 55% center;
-  }
-  #backgroundPic #morse-code {
-    position: static;
-    transform: none;
-    margin-top: 12px;
-  }
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
   #backgroundPic #scrabble { font-size: clamp(26px, 7vw, 42px); }
 }
