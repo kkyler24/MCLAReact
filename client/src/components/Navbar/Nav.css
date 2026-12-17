@@ -59,3 +59,29 @@
   filter: invert(1) drop-shadow(0 1px 2px #000);
 }
 .mcla-nav .mcla-desktop-menu .mdl-navigation__link { text-shadow: 0 1px 4px #000; }
+
+/* Only the link for the page being viewed gets a persistent underline. */
+.mcla-nav .mdl-navigation__link[aria-current="page"] {
+  text-decoration: underline solid #e3c37e 2px;
+  text-underline-offset: .35em;
+}
+
+.mcla-nav .mcla-mobile-menu .mdl-navigation__link[aria-current="page"] {
+  text-decoration-color: #315638;
+}
+
+/* Hover is a temporary cue, separate from the current page and keyboard focus. */
+@media (hover: hover) and (pointer: fine) {
+  .mcla-nav .mdl-navigation__link:not([aria-current="page"]):hover {
+    text-decoration: underline solid currentColor 1px;
+    text-underline-offset: .35em;
+  }
+
+  .woodland-nav .links a:not([aria-current="page"]):hover::after {
+    content: "";
+    position: absolute;
+    inset-inline: 6px;
+    bottom: 10px;
+    border-bottom: 1px solid currentColor;
+  }
+}
