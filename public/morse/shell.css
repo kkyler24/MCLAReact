@@ -12,10 +12,10 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid
 .morse-brand img {
   display: inline-block;
   width: auto;
-  height: .76em;
-  height: 1.06cap;
+  height: .79em;
+  height: 1.10cap;
   margin-inline-end: .3em;
-  vertical-align: -.015em;
+  vertical-align: -.035em;
 }
 .release-version { display: inline-block; margin-bottom: .65rem; font-size: .86rem; font-weight: 700; }
 .btn { display: inline-block; padding: .45rem .75rem; border: 1px solid transparent; border-radius: .35rem; font-weight: 700; cursor: pointer; }
