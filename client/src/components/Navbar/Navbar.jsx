@@ -4,9 +4,9 @@ import "./Nav.css";
 
 const links = [ ["/", "Home"], ["/games", "Games"], ["/about", "About Us"] ];
 
-function Brand() {
+function Brand({ light = false }) {
   return <span className="mcla-wordmark">
-    <img src={`${import.meta.env.BASE_URL}mcla-owl-cream.svg`} alt="" width="42" height="39" />
+    <img src={`${import.meta.env.BASE_URL}${light ? "mcla-owl.svg" : "mcla-owl-cream.svg"}`} alt="" width="42" height="39" />
     <span>MCLA</span>
   </span>;
 }
@@ -23,7 +23,8 @@ export default function Navbar() {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
 
-  if (pathname.toLowerCase().replace(/\/$/, "") === "/games") {
+  const route = pathname.toLowerCase().replace(/\/$/, "");
+  if (route === "/games") {
     return <nav className="woodland-nav" aria-label="Main navigation">
       <Brand />
       <div className="links">
@@ -33,10 +34,10 @@ export default function Navbar() {
   }
 
   // Keep the original transparent header and mobile menu without external JS or sign-up.
-  return <header className="mdl-layout__header--transparent mcla-nav">
+  return <header className={`mdl-layout__header--transparent mcla-nav${route === "/about" ? " mcla-nav-about" : ""}`}>
     <div className="mdl-layout__header-row">
       <span className="mdl-layout-title">
-        <Brand />
+        <Brand light={route === "/about"} />
       </span>
       <div className="mdl-layout-spacer" />
       <div className="mcla-desktop-menu"><SiteLinks /></div>
