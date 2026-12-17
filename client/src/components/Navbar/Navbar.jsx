@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import "./Nav.css";
 
-const links = [ ["/", "Home"], ["/about", "About Us"], ["/games", "Games"] ];
+const links = [ ["/", "Home"], ["/games", "Games"], ["/about", "About Us"] ];
 
 function SiteLinks({ id, children }) {
   return <nav className="mdl-navigation" aria-label="Main navigation" id={id}>
