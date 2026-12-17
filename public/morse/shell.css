@@ -8,8 +8,15 @@ button, select { font: inherit; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #121f5f; outline-offset: 3px; }
 .morse-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 3.5rem; padding: .5rem max(1rem, calc((100% - 52rem) / 2)); background: #edfcf8; }
 .morse-header a { color: #104c4d; font-weight: 700; padding: .35rem 0; }
-.morse-header .morse-brand { display: inline-flex; align-items: center; gap: .4rem; color: #173e2b; }
-.morse-brand img { display: block; }
+.morse-header .morse-brand { display: inline-block; color: #173e2b; white-space: nowrap; }
+.morse-brand img {
+  display: inline-block;
+  width: auto;
+  height: .76em;
+  height: 1.06cap;
+  margin-inline-end: .3em;
+  vertical-align: -.015em;
+}
 .release-version { display: inline-block; margin-bottom: .65rem; font-size: .86rem; font-weight: 700; }
 .btn { display: inline-block; padding: .45rem .75rem; border: 1px solid transparent; border-radius: .35rem; font-weight: 700; cursor: pointer; }
 .btn-dark { color: #fff; background: #19363a; }

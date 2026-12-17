@@ -59,21 +59,26 @@
   font-display: swap;
 }
 
+/* Match the visible owl to the height and baseline of the capital letters. */
 .mcla-wordmark {
-  display: inline-flex;
+  display: inline-block;
   flex: none;
-  align-items: center;
-  gap: 7px;
   color: #fff4dc;
   font: 700 1.65rem/1 "MCLA Chakra Petch", "Chakra Petch", sans-serif;
   letter-spacing: .035em;
   white-space: nowrap;
   filter: drop-shadow(0 1px 2px #17231a);
 }
-.mcla-wordmark img { width: 42px; height: auto; }
+.mcla-wordmark img {
+  display: inline-block;
+  width: auto;
+  height: .76em;
+  height: 1.06cap;
+  margin-inline-end: .29em;
+  vertical-align: -.015em;
+}
 @media (max-width: 650px) {
-  .mcla-wordmark { font-size: 1.2rem; gap: 5px; }
-  .mcla-wordmark img { width: 33px; }
+  .mcla-wordmark { font-size: 1.2rem; }
 }
 .mcla-nav .mcla-desktop-menu .mdl-navigation__link { text-shadow: 0 1px 4px #000; }
 
