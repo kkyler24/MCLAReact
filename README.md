@@ -7,7 +7,7 @@ alt="Three children reading a Morse code book together in a sunny castle ruin" w
 
 ## Description
 
-• This is the React refactor of [MCLA v1.5](https://kkyler24.github.io/mcla-classic/), a website dedicated to teaching students with learning disabilities how to read using Morse code. This Version is still in refactoring stage and has expanded its game play into math.
+• This is the React refactor of MCLA v1.5, a website dedicated to teaching students with learning disabilities how to read using Morse code. This Version is still in refactoring stage and has expanded its game play into math.
 
 • When completed this app aims to bridge the gap between general and
 special education instrustional technology. Students with learning disabilities need instructional technology geared at their learning style and environment. This sentiment means that their learning will be unconventional, but that is exactly what MCLA is all about. MCLA focuses on taking the alphabet out of the equation and replacing that with two symbols and sounds, and using that association to build words.
