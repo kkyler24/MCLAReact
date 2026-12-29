@@ -33,6 +33,6 @@ MCLA has two games: one for practicing letters with Morse code and one for pract
 <strong>#2 Math Invaders </strong> <br>
 • Inspired by Our childhood game Space Invaders, Math Invaders helps students practice basic math skills while being attacked by aliens. Students are given a number that they have to create by eliminating Aliens that calculate to that value. The game will start off with basic addition then progressively go into double and triple digits. Students will also have the choice of using subtraction and multiplcation.
 
-## Copyright
+## License
 
 All rights reserved. This project is not open source. See the [copyright notice](LICENSE).
